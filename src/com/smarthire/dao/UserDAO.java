@@ -46,4 +46,31 @@ public class UserDAO {
             ps.executeUpdate();
         }
     }
+
+    public User register(String fullName, String email, String passwordHash, String role, String skills, String companyName) throws SQLException {
+        String sql = "INSERT INTO users (full_name, email, password_hash, role, skills, company_name) VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, fullName);
+            ps.setString(2, email);
+            ps.setString(3, passwordHash);
+            ps.setString(4, role);
+            ps.setString(5, skills);
+            ps.setString(6, companyName);
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    User user = new User();
+                    user.setId(keys.getInt(1));
+                    user.setFullName(fullName);
+                    user.setEmail(email);
+                    user.setRole(role);
+                    user.setSkills(skills);
+                    user.setCompanyName(companyName);
+                    return user;
+                }
+            }
+        }
+        return null;
+    }
 }
