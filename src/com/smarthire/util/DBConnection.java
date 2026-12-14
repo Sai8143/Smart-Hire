@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/smart_recruitment?useSSL=false&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "password";
+    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/smart_recruitment?useSSL=false&serverTimezone=UTC";
+    private static final String DEFAULT_USER = "root";
+    private static final String DEFAULT_PASSWORD = "password";
 
     static {
         try {
@@ -18,6 +18,9 @@ public class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        String url = System.getenv("DB_URL") != null ? System.getenv("DB_URL") : DEFAULT_URL;
+        String user = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : DEFAULT_USER;
+        String password = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : DEFAULT_PASSWORD;
+        return DriverManager.getConnection(url, user, password);
     }
 }
