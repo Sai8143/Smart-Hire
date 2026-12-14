@@ -1,0 +1,227 @@
+/* ============================================================================
+ * Smart Recruitment Platform - Shared Motion Effects & Micro-Interactions
+ * ============================================================================ */
+
+:root {
+    --pulse-green: #10b981;
+    --pulse-primary: #0d6efd;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Recruiter Active Radar Pulse Dot */
+.radar-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--pulse-green);
+    position: relative;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.radar-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--pulse-green);
+    animation: radarPulse 1.8s infinite ease-out;
+}
+
+@keyframes radarPulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(2.1);
+        opacity: 0;
+    }
+}
+
+/* 2. Renew (30 Days) 360° Rotating Refresh Icon */
+.btn-renew .renew-icon {
+    display: inline-block;
+    transition: transform 0.55s var(--ease-smooth);
+}
+
+.btn-renew:hover .renew-icon,
+.btn-renew.is-spinning .renew-icon {
+    transform: rotate(360deg);
+}
+
+/* 3. Horizontal Application Step-Progress Tracker */
+.pipeline-tracker {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 1.25rem 0;
+    padding: 0 0.5rem;
+}
+
+.pipeline-track-bg {
+    position: absolute;
+    top: 15px;
+    left: 24px;
+    right: 24px;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.pipeline-track-fill {
+    position: absolute;
+    top: 15px;
+    left: 24px;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, #0d6efd, #10b981);
+    border-radius: 4px;
+    z-index: 2;
+    transition: width 0.8s ease-out;
+}
+
+.pipeline-step {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    flex: 1;
+}
+
+.pipeline-node {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #ced4da;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6c757d;
+    transition: all 0.35s ease;
+}
+
+.pipeline-step.completed .pipeline-node {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+}
+
+.pipeline-step.active .pipeline-node {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.55);
+    animation: activeNodeGlow 1.8s infinite;
+}
+
+.pipeline-step.rejected .pipeline-node {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+@keyframes activeNodeGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+/* 4. Smooth Slide-Expand Container (Rejection Reason & Hybrid Days) */
+.slide-expand {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
+    margin-top: 0;
+}
+
+.slide-expand.is-open {
+    max-height: 220px;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+/* 5. CSS Horizontal Shake for Invalid Form Inputs */
+.input-shake {
+    animation: horizontalShake 0.42s ease-in-out;
+    border-color: #dc3545 !important;
+}
+
+@keyframes horizontalShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+/* 6. Match Score Progress Bar & Staggered Skill Badges */
+.match-progress-bar {
+    width: 0%;
+    transition: width 0.9s var(--ease-smooth);
+}
+
+.skill-badge-pop {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+    animation: badgePopIn 0.38s var(--ease-smooth) forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-badge-pop:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes badgePopIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 7. IntersectionObserver Staggered Card Entrance */
+.reveal-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s var(--ease-smooth), transform 0.5s var(--ease-smooth);
+}
+
+.reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 8. Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .radar-dot::after,
+    .pipeline-step.active .pipeline-node,
+    .input-shake,
+    .skill-badge-pop {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .btn-renew .renew-icon,
+    .pipeline-track-fill,
+    .slide-expand,
+    .match-progress-bar,
+    .reveal-card {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
